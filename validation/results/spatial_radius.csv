@@ -1,0 +1,9 @@
+variable,zone,n_sites,threshold,critical_radius_km
+Temperature,All India,626,0.3575837497255584,1125.0
+Temperature,Coastal Plains (<300m),58,0.3575837497255584,1225.0
+Temperature,Deccan Plateau (300-1200m),432,0.3575837497255584,1175.0
+Temperature,Extreme Mountains (>1200m),136,0.3575837497255584,
+Precipitation,All India,626,0.3575837497255584,575.0
+Precipitation,Coastal Plains (<300m),58,0.3575837497255584,575.0
+Precipitation,Deccan Plateau (300-1200m),432,0.3575837497255584,525.0
+Precipitation,Extreme Mountains (>1200m),136,0.3575837497255584,475.0

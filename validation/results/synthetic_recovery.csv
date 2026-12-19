@@ -1,0 +1,361 @@
+seed,case,true_seasons,n_vars,k,found_seasons,median_abs_boundary_error_days,max_abs_boundary_error_days,boundaries_within_7d_pct
+0,clear seasons,3,2,3,3,0.0,1.0,100.0
+1,clear seasons,3,3,3,3,0.0,1.0,100.0
+2,clear seasons,4,2,3,4,0.0,1.0,100.0
+3,clear seasons,4,3,4,4,0.5,1.0,100.0
+4,clear seasons,5,2,4,5,1.0,1.0,100.0
+5,clear seasons,5,3,4,5,0.0,2.0,100.0
+6,clear seasons,6,2,4,6,0.5,2.0,100.0
+7,clear seasons,6,3,5,6,0.0,2.0,100.0
+8,clear seasons,3,2,3,3,1.0,1.0,100.0
+9,clear seasons,3,3,3,3,1.0,1.0,100.0
+10,clear seasons,4,2,4,4,0.5,2.0,100.0
+11,clear seasons,4,3,4,4,0.0,0.0,100.0
+12,clear seasons,5,2,4,5,1.0,1.0,100.0
+13,clear seasons,5,3,5,5,0.0,1.0,100.0
+14,clear seasons,6,2,4,6,1.0,4.0,100.0
+15,clear seasons,6,3,4,6,1.0,3.0,100.0
+16,clear seasons,3,2,3,3,0.0,0.0,100.0
+17,clear seasons,3,3,3,3,1.0,1.0,100.0
+18,clear seasons,4,2,4,4,0.0,1.0,100.0
+19,clear seasons,4,3,4,4,0.0,2.0,100.0
+20,clear seasons,5,2,3,5,1.0,1.0,100.0
+21,clear seasons,5,3,5,5,0.0,1.0,100.0
+22,clear seasons,6,2,4,6,0.0,1.0,100.0
+23,clear seasons,6,3,4,6,0.5,3.0,100.0
+24,clear seasons,3,2,3,3,1.0,1.0,100.0
+25,clear seasons,3,3,3,3,1.0,1.0,100.0
+26,clear seasons,4,2,3,4,0.5,4.0,100.0
+27,clear seasons,4,3,3,4,1.0,1.0,100.0
+28,clear seasons,5,2,4,5,0.0,1.0,100.0
+29,clear seasons,5,3,4,5,1.0,2.0,100.0
+30,clear seasons,6,2,4,6,1.0,1.0,100.0
+31,clear seasons,6,3,4,5,0.0,42.0,83.33333333333334
+32,clear seasons,3,2,3,3,0.0,1.0,100.0
+33,clear seasons,3,3,3,3,0.0,1.0,100.0
+34,clear seasons,4,2,4,4,0.0,1.0,100.0
+35,clear seasons,4,3,4,4,0.5,1.0,100.0
+36,clear seasons,5,2,3,3,3.0,62.0,60.0
+37,clear seasons,5,3,4,5,1.0,3.0,100.0
+38,clear seasons,6,2,4,6,1.5,3.0,100.0
+39,clear seasons,6,3,4,6,1.0,3.0,100.0
+1000,weak contrast (0.5 sd),3,2,3,3,3.0,3.0,100.0
+1001,weak contrast (0.5 sd),3,3,4,3,2.0,6.0,100.0
+1002,weak contrast (0.5 sd),4,2,4,4,1.0,7.0,100.0
+1003,weak contrast (0.5 sd),4,3,4,4,2.0,3.0,100.0
+1004,weak contrast (0.5 sd),5,2,3,3,2.0,81.0,60.0
+1005,weak contrast (0.5 sd),5,3,4,5,0.0,2.0,100.0
+1006,weak contrast (0.5 sd),6,2,3,5,2.5,38.0,83.33333333333334
+1007,weak contrast (0.5 sd),6,3,4,6,2.0,4.0,100.0
+1008,weak contrast (0.5 sd),3,2,3,3,2.0,4.0,100.0
+1009,weak contrast (0.5 sd),3,3,3,3,2.0,3.0,100.0
+1010,weak contrast (0.5 sd),4,2,4,4,1.0,4.0,100.0
+1011,weak contrast (0.5 sd),4,3,4,4,3.0,4.0,100.0
+1012,weak contrast (0.5 sd),5,2,4,5,1.0,3.0,100.0
+1013,weak contrast (0.5 sd),5,3,4,5,1.0,3.0,100.0
+1014,weak contrast (0.5 sd),6,2,3,5,1.5,39.0,83.33333333333334
+1015,weak contrast (0.5 sd),6,3,4,6,1.5,3.0,100.0
+1016,weak contrast (0.5 sd),3,2,3,3,1.0,2.0,100.0
+1017,weak contrast (0.5 sd),3,3,3,3,0.0,0.0,100.0
+1018,weak contrast (0.5 sd),4,2,4,4,1.5,3.0,100.0
+1019,weak contrast (0.5 sd),4,3,4,4,3.0,4.0,100.0
+1020,weak contrast (0.5 sd),5,2,4,5,2.0,3.0,100.0
+1021,weak contrast (0.5 sd),5,3,5,5,2.0,3.0,100.0
+1022,weak contrast (0.5 sd),6,2,4,6,2.0,4.0,100.0
+1023,weak contrast (0.5 sd),6,3,4,4,2.5,45.0,66.66666666666666
+1024,weak contrast (0.5 sd),3,2,3,3,1.0,4.0,100.0
+1025,weak contrast (0.5 sd),3,3,3,3,1.0,2.0,100.0
+1026,weak contrast (0.5 sd),4,2,3,4,1.5,2.0,100.0
+1027,weak contrast (0.5 sd),4,3,3,4,1.5,2.0,100.0
+1028,weak contrast (0.5 sd),5,2,4,5,1.0,14.0,80.0
+1029,weak contrast (0.5 sd),5,3,4,5,2.0,2.0,100.0
+1030,weak contrast (0.5 sd),6,2,3,5,1.5,62.0,83.33333333333334
+1031,weak contrast (0.5 sd),6,3,4,6,3.0,6.0,100.0
+1032,weak contrast (0.5 sd),3,2,3,3,2.0,2.0,100.0
+1033,weak contrast (0.5 sd),3,3,3,3,1.0,2.0,100.0
+1034,weak contrast (0.5 sd),4,2,4,4,2.5,9.0,75.0
+1035,weak contrast (0.5 sd),4,3,4,4,2.0,5.0,100.0
+1036,weak contrast (0.5 sd),5,2,3,5,1.0,4.0,100.0
+1037,weak contrast (0.5 sd),5,3,4,5,1.0,2.0,100.0
+1038,weak contrast (0.5 sd),6,2,4,6,1.0,2.0,100.0
+1039,weak contrast (0.5 sd),6,3,4,5,1.0,51.0,83.33333333333334
+2000,very weak contrast (0.25 sd),3,2,4,4,3.0,5.0,100.0
+2001,very weak contrast (0.25 sd),3,3,4,3,3.0,14.0,66.66666666666666
+2002,very weak contrast (0.25 sd),4,2,3,4,9.0,23.0,25.0
+2003,very weak contrast (0.25 sd),4,3,4,5,4.0,11.0,75.0
+2004,very weak contrast (0.25 sd),5,2,4,5,5.0,18.0,80.0
+2005,very weak contrast (0.25 sd),5,3,5,5,7.0,14.0,60.0
+2006,very weak contrast (0.25 sd),6,2,4,7,1.0,2.0,100.0
+2007,very weak contrast (0.25 sd),6,3,4,5,16.5,27.0,33.33333333333333
+2008,very weak contrast (0.25 sd),3,2,4,3,2.0,3.0,100.0
+2009,very weak contrast (0.25 sd),3,3,4,5,4.0,13.0,66.66666666666666
+2010,very weak contrast (0.25 sd),4,2,4,7,1.5,49.0,75.0
+2011,very weak contrast (0.25 sd),4,3,4,4,2.5,12.0,75.0
+2012,very weak contrast (0.25 sd),5,2,4,5,2.0,4.0,100.0
+2013,very weak contrast (0.25 sd),5,3,4,4,2.0,50.0,60.0
+2014,very weak contrast (0.25 sd),6,2,4,5,3.5,56.0,66.66666666666666
+2015,very weak contrast (0.25 sd),6,3,4,5,4.0,32.0,66.66666666666666
+2016,very weak contrast (0.25 sd),3,2,3,3,3.0,8.0,66.66666666666666
+2017,very weak contrast (0.25 sd),3,3,3,3,1.0,11.0,66.66666666666666
+2018,very weak contrast (0.25 sd),4,2,4,5,4.5,10.0,50.0
+2019,very weak contrast (0.25 sd),4,3,4,4,6.5,30.0,75.0
+2020,very weak contrast (0.25 sd),5,2,3,3,5.0,48.0,60.0
+2021,very weak contrast (0.25 sd),5,3,4,4,10.0,30.0,40.0
+2022,very weak contrast (0.25 sd),6,2,4,5,2.0,34.0,83.33333333333334
+2023,very weak contrast (0.25 sd),6,3,5,3,22.5,55.0,33.33333333333333
+2024,very weak contrast (0.25 sd),3,2,4,3,5.0,6.0,100.0
+2025,very weak contrast (0.25 sd),3,3,3,3,5.0,5.0,100.0
+2026,very weak contrast (0.25 sd),4,2,4,4,1.0,3.0,100.0
+2027,very weak contrast (0.25 sd),4,3,4,6,3.0,8.0,75.0
+2028,very weak contrast (0.25 sd),5,2,4,5,3.0,7.0,100.0
+2029,very weak contrast (0.25 sd),5,3,4,4,2.0,46.0,80.0
+2030,very weak contrast (0.25 sd),6,2,4,5,21.0,64.0,16.666666666666664
+2031,very weak contrast (0.25 sd),6,3,4,6,2.5,23.0,83.33333333333334
+2032,very weak contrast (0.25 sd),3,2,3,3,1.0,1.0,100.0
+2033,very weak contrast (0.25 sd),3,3,3,3,1.0,2.0,100.0
+2034,very weak contrast (0.25 sd),4,2,4,4,3.5,8.0,75.0
+2035,very weak contrast (0.25 sd),4,3,3,4,5.0,14.0,75.0
+2036,very weak contrast (0.25 sd),5,2,3,5,4.0,7.0,100.0
+2037,very weak contrast (0.25 sd),5,3,4,4,9.0,43.0,40.0
+2038,very weak contrast (0.25 sd),6,2,3,6,3.5,6.0,100.0
+2039,very weak contrast (0.25 sd),6,3,4,6,4.5,17.0,66.66666666666666
+3000,near-invisible contrast (0.15 sd),3,2,3,4,2.0,25.0,66.66666666666666
+3001,near-invisible contrast (0.15 sd),3,3,4,6,5.0,13.0,66.66666666666666
+3002,near-invisible contrast (0.15 sd),4,2,4,4,5.0,22.0,50.0
+3003,near-invisible contrast (0.15 sd),4,3,4,3,7.0,41.0,50.0
+3004,near-invisible contrast (0.15 sd),5,2,4,5,5.0,56.0,60.0
+3005,near-invisible contrast (0.15 sd),5,3,4,6,2.0,5.0,100.0
+3006,near-invisible contrast (0.15 sd),6,2,4,7,5.0,37.0,66.66666666666666
+3007,near-invisible contrast (0.15 sd),6,3,4,8,3.0,11.0,83.33333333333334
+3008,near-invisible contrast (0.15 sd),3,2,4,6,9.0,9.0,33.33333333333333
+3009,near-invisible contrast (0.15 sd),3,3,4,4,9.0,91.0,33.33333333333333
+3010,near-invisible contrast (0.15 sd),4,2,3,3,4.5,45.0,75.0
+3011,near-invisible contrast (0.15 sd),4,3,4,6,8.0,13.0,50.0
+3012,near-invisible contrast (0.15 sd),5,2,4,5,7.0,23.0,60.0
+3013,near-invisible contrast (0.15 sd),5,3,5,5,5.0,40.0,60.0
+3014,near-invisible contrast (0.15 sd),6,2,3,5,6.0,43.0,50.0
+3015,near-invisible contrast (0.15 sd),6,3,4,6,1.0,6.0,100.0
+3016,near-invisible contrast (0.15 sd),3,2,3,4,15.0,73.0,33.33333333333333
+3017,near-invisible contrast (0.15 sd),3,3,4,4,1.0,39.0,66.66666666666666
+3018,near-invisible contrast (0.15 sd),4,2,4,8,3.0,5.0,100.0
+3019,near-invisible contrast (0.15 sd),4,3,4,4,11.0,69.0,50.0
+3020,near-invisible contrast (0.15 sd),5,2,4,5,4.0,11.0,80.0
+3021,near-invisible contrast (0.15 sd),5,3,5,5,6.0,58.0,60.0
+3022,near-invisible contrast (0.15 sd),6,2,3,6,2.5,13.0,83.33333333333334
+3023,near-invisible contrast (0.15 sd),6,3,4,6,13.5,32.0,33.33333333333333
+3024,near-invisible contrast (0.15 sd),3,2,4,4,9.0,11.0,33.33333333333333
+3025,near-invisible contrast (0.15 sd),3,3,4,6,15.0,25.0,33.33333333333333
+3026,near-invisible contrast (0.15 sd),4,2,4,4,2.5,5.0,100.0
+3027,near-invisible contrast (0.15 sd),4,3,4,4,6.5,25.0,50.0
+3028,near-invisible contrast (0.15 sd),5,2,4,7,7.0,13.0,60.0
+3029,near-invisible contrast (0.15 sd),5,3,5,8,6.0,28.0,60.0
+3030,near-invisible contrast (0.15 sd),6,2,4,7,3.0,11.0,66.66666666666666
+3031,near-invisible contrast (0.15 sd),6,3,4,6,2.5,8.0,83.33333333333334
+3032,near-invisible contrast (0.15 sd),3,2,5,4,6.0,8.0,66.66666666666666
+3033,near-invisible contrast (0.15 sd),3,3,4,4,11.0,43.0,33.33333333333333
+3034,near-invisible contrast (0.15 sd),4,2,4,3,10.5,27.0,50.0
+3035,near-invisible contrast (0.15 sd),4,3,4,4,2.5,13.0,75.0
+3036,near-invisible contrast (0.15 sd),5,2,4,5,6.0,39.0,60.0
+3037,near-invisible contrast (0.15 sd),5,3,4,5,4.0,11.0,80.0
+3038,near-invisible contrast (0.15 sd),6,2,4,7,6.5,31.0,50.0
+3039,near-invisible contrast (0.15 sd),6,3,4,6,14.0,35.0,50.0
+4000,slow 30-day transitions,3,2,3,3,2.0,3.0,100.0
+4001,slow 30-day transitions,3,3,3,3,2.0,2.0,100.0
+4002,slow 30-day transitions,4,2,3,4,1.5,4.0,100.0
+4003,slow 30-day transitions,4,3,4,4,1.5,2.0,100.0
+4004,slow 30-day transitions,5,2,4,5,4.0,4.0,100.0
+4005,slow 30-day transitions,5,3,5,5,0.0,6.0,100.0
+4006,slow 30-day transitions,6,2,4,6,2.0,3.0,100.0
+4007,slow 30-day transitions,6,3,5,5,2.0,41.0,83.33333333333334
+4008,slow 30-day transitions,3,2,3,3,1.0,1.0,100.0
+4009,slow 30-day transitions,3,3,3,3,1.0,4.0,100.0
+4010,slow 30-day transitions,4,2,3,4,0.5,3.0,100.0
+4011,slow 30-day transitions,4,3,4,4,2.5,6.0,100.0
+4012,slow 30-day transitions,5,2,4,5,2.0,9.0,80.0
+4013,slow 30-day transitions,5,3,5,5,4.0,7.0,100.0
+4014,slow 30-day transitions,6,2,4,5,1.5,46.0,83.33333333333334
+4015,slow 30-day transitions,6,3,5,5,3.0,38.0,83.33333333333334
+4016,slow 30-day transitions,3,2,3,3,0.0,3.0,100.0
+4017,slow 30-day transitions,3,3,3,3,2.0,2.0,100.0
+4018,slow 30-day transitions,4,2,4,4,1.5,3.0,100.0
+4019,slow 30-day transitions,4,3,4,4,1.0,3.0,100.0
+4020,slow 30-day transitions,5,2,4,5,1.0,5.0,100.0
+4021,slow 30-day transitions,5,3,4,5,2.0,3.0,100.0
+4022,slow 30-day transitions,6,2,3,6,2.0,5.0,100.0
+4023,slow 30-day transitions,6,3,3,4,4.5,55.0,66.66666666666666
+4024,slow 30-day transitions,3,2,3,3,1.0,2.0,100.0
+4025,slow 30-day transitions,3,3,4,3,4.0,8.0,66.66666666666666
+4026,slow 30-day transitions,4,2,3,4,1.5,3.0,100.0
+4027,slow 30-day transitions,4,3,4,4,1.0,2.0,100.0
+4028,slow 30-day transitions,5,2,4,5,2.0,4.0,100.0
+4029,slow 30-day transitions,5,3,4,5,2.0,6.0,100.0
+4030,slow 30-day transitions,6,2,4,6,2.0,4.0,100.0
+4031,slow 30-day transitions,6,3,4,4,3.0,50.0,66.66666666666666
+4032,slow 30-day transitions,3,2,3,3,1.0,2.0,100.0
+4033,slow 30-day transitions,3,3,3,3,2.0,3.0,100.0
+4034,slow 30-day transitions,4,2,4,4,2.5,4.0,100.0
+4035,slow 30-day transitions,4,3,4,4,2.0,4.0,100.0
+4036,slow 30-day transitions,5,2,3,5,3.0,5.0,100.0
+4037,slow 30-day transitions,5,3,4,5,1.0,5.0,100.0
+4038,slow 30-day transitions,6,2,4,6,2.0,3.0,100.0
+4039,slow 30-day transitions,6,3,4,5,2.5,49.0,83.33333333333334
+5000,boundaries wander +/-10 d a year,3,2,3,3,3.0,5.0,100.0
+5001,boundaries wander +/-10 d a year,3,3,3,3,2.0,2.0,100.0
+5002,boundaries wander +/-10 d a year,4,2,3,4,1.5,3.0,100.0
+5003,boundaries wander +/-10 d a year,4,3,4,4,0.0,2.0,100.0
+5004,boundaries wander +/-10 d a year,5,2,4,5,1.0,2.0,100.0
+5005,boundaries wander +/-10 d a year,5,3,3,5,1.0,2.0,100.0
+5006,boundaries wander +/-10 d a year,6,2,3,6,1.5,3.0,100.0
+5007,boundaries wander +/-10 d a year,6,3,4,6,1.5,4.0,100.0
+5008,boundaries wander +/-10 d a year,3,2,3,3,1.0,2.0,100.0
+5009,boundaries wander +/-10 d a year,3,3,3,3,2.0,2.0,100.0
+5010,boundaries wander +/-10 d a year,4,2,4,4,1.0,3.0,100.0
+5011,boundaries wander +/-10 d a year,4,3,4,4,0.0,2.0,100.0
+5012,boundaries wander +/-10 d a year,5,2,3,5,2.0,6.0,100.0
+5013,boundaries wander +/-10 d a year,5,3,4,4,1.0,44.0,80.0
+5014,boundaries wander +/-10 d a year,6,2,3,6,1.5,2.0,100.0
+5015,boundaries wander +/-10 d a year,6,3,4,6,0.5,3.0,100.0
+5016,boundaries wander +/-10 d a year,3,2,3,3,2.0,2.0,100.0
+5017,boundaries wander +/-10 d a year,3,3,3,3,1.0,1.0,100.0
+5018,boundaries wander +/-10 d a year,4,2,4,4,3.0,4.0,100.0
+5019,boundaries wander +/-10 d a year,4,3,4,4,1.0,2.0,100.0
+5020,boundaries wander +/-10 d a year,5,2,4,4,4.0,35.0,80.0
+5021,boundaries wander +/-10 d a year,5,3,5,5,1.0,2.0,100.0
+5022,boundaries wander +/-10 d a year,6,2,4,6,2.5,4.0,100.0
+5023,boundaries wander +/-10 d a year,6,3,5,6,1.0,4.0,100.0
+5024,boundaries wander +/-10 d a year,3,2,3,3,1.0,1.0,100.0
+5025,boundaries wander +/-10 d a year,3,3,3,3,3.0,3.0,100.0
+5026,boundaries wander +/-10 d a year,4,2,3,3,1.0,49.0,75.0
+5027,boundaries wander +/-10 d a year,4,3,3,4,2.0,2.0,100.0
+5028,boundaries wander +/-10 d a year,5,2,4,5,1.0,2.0,100.0
+5029,boundaries wander +/-10 d a year,5,3,4,5,1.0,2.0,100.0
+5030,boundaries wander +/-10 d a year,6,2,3,6,1.0,4.0,100.0
+5031,boundaries wander +/-10 d a year,6,3,4,6,3.5,5.0,100.0
+5032,boundaries wander +/-10 d a year,3,2,3,3,1.0,2.0,100.0
+5033,boundaries wander +/-10 d a year,3,3,3,3,3.0,3.0,100.0
+5034,boundaries wander +/-10 d a year,4,2,3,4,1.5,2.0,100.0
+5035,boundaries wander +/-10 d a year,4,3,4,4,1.0,1.0,100.0
+5036,boundaries wander +/-10 d a year,5,2,3,5,1.0,3.0,100.0
+5037,boundaries wander +/-10 d a year,5,3,4,5,1.0,1.0,100.0
+5038,boundaries wander +/-10 d a year,6,2,4,6,2.5,5.0,100.0
+5039,boundaries wander +/-10 d a year,6,3,5,5,2.5,42.0,83.33333333333334
+6000,40% of days missing,3,2,3,3,0.0,1.0,100.0
+6001,40% of days missing,3,3,3,3,1.0,1.0,100.0
+6002,40% of days missing,4,2,3,4,0.0,2.0,100.0
+6003,40% of days missing,4,3,4,4,0.0,1.0,100.0
+6004,40% of days missing,5,2,4,5,0.0,3.0,100.0
+6005,40% of days missing,5,3,4,5,1.0,1.0,100.0
+6006,40% of days missing,6,2,4,6,1.0,2.0,100.0
+6007,40% of days missing,6,3,5,6,1.0,4.0,100.0
+6008,40% of days missing,3,2,3,3,0.0,1.0,100.0
+6009,40% of days missing,3,3,3,3,0.0,1.0,100.0
+6010,40% of days missing,4,2,3,3,1.5,61.0,75.0
+6011,40% of days missing,4,3,4,4,1.0,1.0,100.0
+6012,40% of days missing,5,2,4,5,0.0,1.0,100.0
+6013,40% of days missing,5,3,5,5,0.0,1.0,100.0
+6014,40% of days missing,6,2,4,5,1.0,43.0,83.33333333333334
+6015,40% of days missing,6,3,3,5,1.0,54.0,83.33333333333334
+6016,40% of days missing,3,2,3,3,1.0,1.0,100.0
+6017,40% of days missing,3,3,3,3,1.0,1.0,100.0
+6018,40% of days missing,4,2,3,4,0.5,1.0,100.0
+6019,40% of days missing,4,3,4,4,0.5,1.0,100.0
+6020,40% of days missing,5,2,4,5,1.0,6.0,100.0
+6021,40% of days missing,5,3,4,5,1.0,2.0,100.0
+6022,40% of days missing,6,2,3,6,0.0,1.0,100.0
+6023,40% of days missing,6,3,4,5,0.0,56.0,83.33333333333334
+6024,40% of days missing,3,2,3,3,1.0,2.0,100.0
+6025,40% of days missing,3,3,3,3,0.0,1.0,100.0
+6026,40% of days missing,4,2,4,4,0.0,0.0,100.0
+6027,40% of days missing,4,3,4,4,0.5,1.0,100.0
+6028,40% of days missing,5,2,4,5,0.0,1.0,100.0
+6029,40% of days missing,5,3,5,5,0.0,1.0,100.0
+6030,40% of days missing,6,2,4,6,0.5,1.0,100.0
+6031,40% of days missing,6,3,5,6,0.0,2.0,100.0
+6032,40% of days missing,3,2,3,3,0.0,1.0,100.0
+6033,40% of days missing,3,3,3,3,1.0,1.0,100.0
+6034,40% of days missing,4,2,3,4,1.0,1.0,100.0
+6035,40% of days missing,4,3,4,4,0.0,1.0,100.0
+6036,40% of days missing,5,2,4,5,1.0,1.0,100.0
+6037,40% of days missing,5,3,3,5,1.0,2.0,100.0
+6038,40% of days missing,6,2,4,6,1.0,3.0,100.0
+6039,40% of days missing,6,3,4,6,1.5,4.0,100.0
+7000,only 3 years of data,3,2,3,3,0.0,1.0,100.0
+7001,only 3 years of data,3,3,4,3,6.0,10.0,66.66666666666666
+7002,only 3 years of data,4,2,3,4,1.0,3.0,100.0
+7003,only 3 years of data,4,3,3,4,2.0,4.0,100.0
+7004,only 3 years of data,5,2,3,5,2.0,4.0,100.0
+7005,only 3 years of data,5,3,4,5,2.0,4.0,100.0
+7006,only 3 years of data,6,2,4,6,2.0,7.0,100.0
+7007,only 3 years of data,6,3,4,6,0.0,4.0,100.0
+7008,only 3 years of data,3,2,4,3,2.0,2.0,100.0
+7009,only 3 years of data,3,3,3,3,1.0,1.0,100.0
+7010,only 3 years of data,4,2,4,4,1.0,3.0,100.0
+7011,only 3 years of data,4,3,4,4,1.0,3.0,100.0
+7012,only 3 years of data,5,2,4,5,1.0,5.0,100.0
+7013,only 3 years of data,5,3,4,4,3.0,37.0,80.0
+7014,only 3 years of data,6,2,4,6,2.5,8.0,83.33333333333334
+7015,only 3 years of data,6,3,3,6,1.0,5.0,100.0
+7016,only 3 years of data,3,2,3,3,1.0,3.0,100.0
+7017,only 3 years of data,3,3,3,3,2.0,3.0,100.0
+7018,only 3 years of data,4,2,3,4,1.5,2.0,100.0
+7019,only 3 years of data,4,3,4,4,2.0,2.0,100.0
+7020,only 3 years of data,5,2,3,5,2.0,3.0,100.0
+7021,only 3 years of data,5,3,4,5,2.0,7.0,100.0
+7022,only 3 years of data,6,2,4,6,1.0,5.0,100.0
+7023,only 3 years of data,6,3,4,5,2.0,46.0,83.33333333333334
+7024,only 3 years of data,3,2,3,3,2.0,3.0,100.0
+7025,only 3 years of data,3,3,3,3,3.0,6.0,100.0
+7026,only 3 years of data,4,2,4,4,0.5,6.0,100.0
+7027,only 3 years of data,4,3,3,4,2.0,3.0,100.0
+7028,only 3 years of data,5,2,3,5,1.0,6.0,100.0
+7029,only 3 years of data,5,3,4,5,3.0,7.0,100.0
+7030,only 3 years of data,6,2,4,6,2.0,5.0,100.0
+7031,only 3 years of data,6,3,4,6,2.0,4.0,100.0
+7032,only 3 years of data,3,2,3,3,1.0,1.0,100.0
+7033,only 3 years of data,3,3,4,3,1.0,3.0,100.0
+7034,only 3 years of data,4,2,3,4,0.5,1.0,100.0
+7035,only 3 years of data,4,3,4,4,1.0,6.0,100.0
+7036,only 3 years of data,5,2,4,5,4.0,5.0,100.0
+7037,only 3 years of data,5,3,4,5,1.0,4.0,100.0
+7038,only 3 years of data,6,2,4,6,2.0,6.0,100.0
+7039,only 3 years of data,6,3,4,6,1.0,3.0,100.0
+8000,one season only 15-25 days long,3,2,3,2,1.0,18.0,66.66666666666666
+8001,one season only 15-25 days long,3,3,3,2,1.0,21.0,66.66666666666666
+8002,one season only 15-25 days long,4,2,3,3,2.5,11.0,75.0
+8003,one season only 15-25 days long,4,3,3,3,0.5,17.0,75.0
+8004,one season only 15-25 days long,5,2,3,4,1.0,18.0,80.0
+8005,one season only 15-25 days long,5,3,4,3,1.0,87.0,60.0
+8006,one season only 15-25 days long,6,2,4,5,1.0,24.0,83.33333333333334
+8007,one season only 15-25 days long,6,3,4,5,1.0,18.0,83.33333333333334
+8008,one season only 15-25 days long,3,2,3,2,1.0,19.0,66.66666666666666
+8009,one season only 15-25 days long,3,3,3,2,1.0,17.0,66.66666666666666
+8010,one season only 15-25 days long,4,2,3,3,0.0,18.0,75.0
+8011,one season only 15-25 days long,4,3,3,3,1.0,26.0,75.0
+8012,one season only 15-25 days long,5,2,3,3,1.0,74.0,60.0
+8013,one season only 15-25 days long,5,3,5,4,1.0,23.0,80.0
+8014,one season only 15-25 days long,6,2,4,5,1.0,23.0,83.33333333333334
+8015,one season only 15-25 days long,6,3,4,5,1.0,16.0,83.33333333333334
+8016,one season only 15-25 days long,3,2,3,2,2.0,19.0,66.66666666666666
+8017,one season only 15-25 days long,3,3,3,2,1.0,20.0,66.66666666666666
+8018,one season only 15-25 days long,4,2,3,3,1.0,22.0,75.0
+8019,one season only 15-25 days long,4,3,3,3,0.5,23.0,75.0
+8020,one season only 15-25 days long,5,2,4,4,1.0,24.0,80.0
+8021,one season only 15-25 days long,5,3,4,4,2.0,26.0,80.0
+8022,one season only 15-25 days long,6,2,3,4,1.0,76.0,66.66666666666666
+8023,one season only 15-25 days long,6,3,4,4,1.0,68.0,66.66666666666666
+8024,one season only 15-25 days long,3,2,3,2,2.0,21.0,66.66666666666666
+8025,one season only 15-25 days long,3,3,3,2,1.0,16.0,66.66666666666666
+8026,one season only 15-25 days long,4,2,4,3,1.5,25.0,75.0
+8027,one season only 15-25 days long,4,3,4,3,0.5,21.0,75.0
+8028,one season only 15-25 days long,5,2,4,3,2.0,101.0,60.0
+8029,one season only 15-25 days long,5,3,4,4,0.0,15.0,80.0
+8030,one season only 15-25 days long,6,2,3,5,1.0,17.0,83.33333333333334
+8031,one season only 15-25 days long,6,3,5,4,1.0,73.0,66.66666666666666
+8032,one season only 15-25 days long,3,2,3,2,1.0,26.0,66.66666666666666
+8033,one season only 15-25 days long,3,3,3,2,2.0,19.0,66.66666666666666
+8034,one season only 15-25 days long,4,2,4,3,0.5,25.0,75.0
+8035,one season only 15-25 days long,4,3,4,3,0.5,21.0,75.0
+8036,one season only 15-25 days long,5,2,3,3,2.0,50.0,60.0
+8037,one season only 15-25 days long,5,3,4,4,1.0,11.0,80.0
+8038,one season only 15-25 days long,6,2,4,4,1.0,87.0,66.66666666666666
+8039,one season only 15-25 days long,6,3,4,5,2.0,26.0,83.33333333333334

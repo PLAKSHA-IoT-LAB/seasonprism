@@ -1,0 +1,6 @@
+space,k,segments,window_days
+A  temperature + rain,3,4,31
+B  temperature + low cloud + rain,3,4,31
+C  dew point + rain + soil temperature,3,4,31
+D  soil moisture + rain,4,4,31
+E  humidity + wind,4,5,31

@@ -43,13 +43,13 @@ PACKAGE_DIR = Path(__file__).resolve().parent
 JOBS = {
     "fft0": ("Module 0 — FFT", "parallel_panindia_fft_features_0.py", "module_0_fft"),
     "rank1": ("Module 1 — feature-space ranking", "panindia_feature_space_ranker_1.py", "module_1_feature_ranking"),
-    "elevation2": ("Module 2 — elevation / FFT comparison", "plot_panindia_zones_vs_elevation_2(1).py", "module_2_elevation"),
+    "elevation2": ("Module 2 — elevation / FFT comparison", "plot_panindia_zones_vs_elevation_2.py", "module_2_elevation"),
     "seasons3": ("Module 3 — Sections 3–4, Table II", "pan_india_sections_joint_trend_chronological_updated_4.py", "module_3_seasonal_trends"),
     "annual4": ("Module 4 — Section 5 annual trends", "pan_india_temp_rain_all_available_years_gap_aware_final_3.py", "module_4_annual_trends"),
     "mohali5": ("Module 5 — Mohali case study", "mohali_daily_aggregate_case_study_section_5.py", "module_5_mohali"),
     "radius6": ("Module 6 — spatial radius", "spatial_radius_interpol_6.py", "module_6_spatial_radius"),
     "chand7": ("Module 7 — Chandigarh pollution", "chand_poll_7.py", "module_7_chandigarh"),
-    "report": ("Run-last comprehensive summary", "pan_india_summary_report_1981_2025_runlast (1).py", "summary_report"),
+    "report": ("Run-last comprehensive summary", "pan_india_summary_report_1981_2025_runlast.py", "summary_report"),
 }
 INDEPENDENT = ("fft0", "seasons3", "annual4", "rank1", "mohali5", "radius6", "chand7")
 REPORT_INPUTS = (

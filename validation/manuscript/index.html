@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seasonprism simulation for the manuscript</title>
+<meta name="claude:search" content="Manuscript-ready write-up of a simulation experiment, with its full Python script, that tests a season-detection method on artificial places with a known number of planted seasons, across the calendar year and inside daily, weekly, monthly and multi-year cycles. Shows a schematic figure, a grid of twelve example places with planted and found boundaries, the step-by-step data generation, results tables and copyable text for the paper. Looks like a calm scientific report with white background and serif type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="report_style.css">
+<style>
+/* VOICE  methods-paper draft for a mentor: exact, calm, nothing claimed that the run did not show
+   IDEA   a lab protocol sheet: answer key first, then how it was made, then the score
+   PICTURE the four-part schematic of the experiment, full width under the title
+   COLOUR  house style: white, ink, prussian for the method, carmine for limits
+   TYPE    Literata throughout; LAYOUT title, key figures, schematic, then numbered sections */
+.copy{font:600 14px/1 Literata,Georgia,serif;color:var(--pru);background:var(--bg);border:1px solid var(--pru);padding:10px 14px;min-height:44px;cursor:pointer;margin:0 0 12px}
+.copy:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.ms{border-left:3px solid var(--pru);padding:2px 0 2px 18px;margin:0 0 14px}
+.ms p,.ms li{max-width:74ch}
+.ms h3{margin-top:14px}
+.hit{font-weight:700;color:var(--pru)}
+td.c{text-align:center;font-variant-numeric:tabular-nums}
+td.diag{background:light-dark(#e3eef9,#16304a);font-weight:700}
+.lim{color:var(--car)}
+.ans{font-size:19px;max-width:66ch}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>seasonprism finds the number of seasons we plant: three, four, five or six</h1>
+<p class="lede">These are draft text, tables and a figure for the simulation section of the manuscript. We built 360 artificial places with seasons fixed in advance across the calendar year, and 280 more inside other cycles: a day, a week, a lunar month, a half year and an irregular 11-year cycle. The unchanged pipeline ran without being told the answer, and we scored what it found. Every number here comes from the validation run (<code>results/synthetic_recovery.csv</code> and <code>synthetic_cycle_recovery.csv</code>).</p>
+<div class="figs">
+<div><b>360</b><span>artificial places, 9 scenarios × 40</span></div>
+<div><b>38/40</b><span>exact season count in the baseline scenario</span></div>
+<div><b>0.5 d</b><span>median boundary error in the baseline</span></div>
+<div><b>68·69·67·51</b><span>correct out of 80 for 3·4·5·6 planted seasons</span></div>
+<div><b>33–37/40</b><span>exact count inside day, week, lunar and half-year cycles</span></div>
+</div>
+<h2 class="small" id="fig1">Figure 1. Design of the planted-season simulation</h2>
+<p class="note">On this page: Figure 1 (the schematic below), Table 1 (calendar-year scenarios), Table 2 (calendar year, planted against found), Figure 2 (twelve example places, planted against found), Table 3 (other cycles) and Table 4 (other cycles, planted against found). Section numbers such as 2.x are placeholders until the manuscript is restructured; 2.1 and 2.4 refer to the 15 November draft.</p>
+<div class="plate"><img src="fig_simulation_schematic.png" alt="Four-part schematic. 1: one simulated year with four planted seasons shaded. 2: the 45-year mean with four seasons found from three weather types. 3: planted and found boundaries matched, errors 1, 0, 0 and 0 days. 4: nine stress-test scenarios as tiles." width="4200" height="3600"></div>
+<p class="note">The example place is place 2 of the baseline scenario, taken in run order and not chosen because it worked. Vector versions: <code>fig_simulation_schematic.pdf</code> and <code>.svg</code>.</p>
+</div></header>
+
+<nav class="scroll"><a href="#fig1">Figure 1</a><a href="#four">Not always four</a><a href="#methods">Methods text</a><a href="#steps">Step by step</a><a href="#results">Results</a><a href="#cycles">Non-yearly cycles</a><a href="#caption">Caption</a><a href="#ai">AI disclosure</a><a href="#script">The script</a><a href="#repro">Reproduce</a></nav>
+
+<section class="band" id="four"><div class="wrap">
+<h2>Four seasons is a common answer, not a built-in one</h2>
+<p class="ans">Each scenario plants 3, 4, 5 and 6 seasons equally often, so a method that always answered "four" would be right at only 10 of 40 places. The count found follows the count planted:</p>
+<div class="two">
+<div>
+<h3>Table 2. Simulation: planted against found (calendar year)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Planted \ found</th><th class="r">3</th><th class="r">4</th><th class="r">5</th><th class="r">6</th><th class="r">7</th><th class="r">8</th></tr></thead>
+<tbody>
+<tr><td>3 seasons</td><td class="c diag">68</td><td class="c">8</td><td class="c">1</td><td class="c">3</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td>4 seasons</td><td class="c">5</td><td class="c diag">69</td><td class="c">2</td><td class="c">2</td><td class="c">1</td><td class="c">1</td></tr>
+<tr><td>5 seasons</td><td class="c">3</td><td class="c">7</td><td class="c diag">67</td><td class="c">1</td><td class="c">1</td><td class="c">1</td></tr>
+<tr><td>6 seasons</td><td class="c">1</td><td class="c">3</td><td class="c">20</td><td class="c diag">51</td><td class="c">4</td><td class="c">1</td></tr>
+</tbody></table></div>
+<p class="note">This pools the eight scenarios without the short season (80 places per row); shaded cells are correct answers. In the baseline alone, the scores were 10/10, 10/10, 9/10 and 9/10. The commonest miss is reading six seasons as five.</p>
+</div>
+<div>
+<h3>Real data: 1,163 pan-India places</h3>
+<div class="brow"><span>3 seasons</span><span class="trk"><i style="width:95.7%;background:var(--pru)"></i></span><span class="v">493</span></div>
+<div class="brow"><span>4 seasons</span><span class="trk"><i style="width:100%;background:var(--pru)"></i></span><span class="v">515</span></div>
+<div class="brow"><span>5 seasons</span><span class="trk"><i style="width:23.1%;background:var(--pru)"></i></span><span class="v">119</span></div>
+<div class="brow"><span>6 seasons</span><span class="trk"><i style="width:7%;background:var(--pru)"></i></span><span class="v">36</span></div>
+<p class="note">These are pooled 45-year temperature and rainfall fits. The daily cycle at Mohali gave five parts from four states. The sunspot cycle gave four phases. Those are single examples, and this table shows the full spread.</p>
+</div>
+</div>
+<h3 id="fig2">Figure 2. Twelve example places: planted against found</h3>
+<p class="cap">Rows: 3, 4, 5 and 6 planted seasons. Columns: clear seasons over 45 years, only 3 years of data, and weak contrast (0.5 SD) over 45 years. Each panel is the first two-variable place of that cell in the 360-place run, taken in run order and not chosen. Its title gives the worst boundary error and how many of the cell's 10 places were found exactly. Grey lines are planted boundaries and red dashed lines are found boundaries.</p>
+<div class="plate"><img src="fig_planted_vs_found_grid.png" alt="Grid of twelve panels, four rows by three columns, each showing the average year of two simulated variables with planted and found season boundaries. With clear seasons and with only 3 years of data, every panel finds the planted count, within 1 to 7 days. With weak contrast, 5 planted seasons are read as 3 (worst error 81 days) and 6 planted as 5 (38 days)." width="2000" height="1680" loading="lazy"></div>
+<p class="note">The misses are kept. With weak contrast, the 5-season example is read as 3 and the 6-season example as 5, and only 5 of that cell's 10 places were exact. Script: <a href="make_test_grid.py"><code>make_test_grid.py</code></a>. It regenerates each place from its seed and checks that the count matches the recorded run.</p>
+</div></section>
+
+<section class="band" id="methods"><div class="wrap">
+<h2>Methods text: how the data were made and the seasons planted</h2>
+<button class="copy" data-copy="t-methods">Copy methods text</button>
+<div class="ms" id="t-methods">
+<h3>2.x Simulation experiment with planted seasons</h3>
+<p>The case studies cannot prove that the pipeline finds the right number of seasons, because the true seasons of a real place are unknown. We therefore built 360 artificial places whose number, dates and character of seasons were fixed in advance, and asked whether the pipeline recovers them without being told (Figure 1). Each place was made in two layers: a seasonal signal that carries the planted seasons, and daily weather noise added on top.</p>
+<p><i>Planting the seasons.</i> The number of seasons was set to 3, 4, 5 or 6, equally often in every scenario. That many boundaries were drawn at random days of a 365-day year, redrawing until every season lasted at least 40 days. Each season was given its own mean in two or three variables, pointing in a random direction at a distance of 0.7–1.3 Δ from the origin. The contrast Δ is expressed in units of the standard deviation of the daily noise. Seasons that follow one another, including the last and the first across the year end, were required to differ by more than 0.8 Δ. Non-adjacent seasons could share a similar state, as pre- and post-monsoon conditions do. In every simulated year, each boundary was shifted independently by a random whole number of days between −3 and +3. The resulting step function of season means was smoothed with a 10-day circular moving average, so each change of season became a 10-day linear transition.</p>
+<p><i>Generating the daily data.</i> Day-to-day weather was added to every variable as first-order autoregressive noise, x(t) = 0.6 x(t−1) + 0.8 ε(t) with ε ~ N(0, 1). This has unit stationary variance and restarts from zero at the start of each simulated year. Forty-five years of daily values were generated in this way, and 3% of days were then deleted at random (all variables of a deleted day together).</p>
+<p><i>Scoring.</i> The pipeline (Sections 2.1 and 2.4) was run unchanged on each place and was never given the number of seasons. Recovery was scored in two ways. The first was whether the number of chronological segments equalled the number of planted seasons. The second was the distance in days, on the 365-day circle, from each planted (unshifted) boundary to the nearest detected one.</p>
+<p><i>Scenarios.</i> There were nine. The baseline used the settings above with Δ = 2. Each of the other eight changed one setting: weaker contrast (Δ = 0.5, 0.25 or 0.15), 30-day transitions, ±10-day yearly boundary shifts, 40% of days missing, a 3-year record, or one season only 15–25 days long. Each scenario contained 40 places: 3, 4, 5 or 6 seasons × 2 or 3 variables × 5 random seeds. Because each season count appears equally often, a method that always reported four seasons would be right at only 10 of 40 places.</p>
+</div>
+<p class="note">The section numbers refer to the 15 November draft. Update them once the paper is restructured.</p>
+</div></section>
+
+<section class="band" id="steps"><div class="wrap">
+<h2>Step by step</h2>
+<button class="copy" data-copy="t-steps">Copy bullets</button>
+<div class="ms" id="t-steps">
+<h3>A. Plant the seasons (the answer key)</h3>
+<ol>
+<li><b>Choose how many.</b> Set the number of seasons to 3, 4, 5 or 6. Each value is used for 10 of the 40 places in every scenario.</li>
+<li><b>Choose when.</b> Draw that many boundaries at random days of a 365-day year. Redraw until every season lasts at least 40 days. The one-short-season scenario instead requires exactly one season of 15–25 days, with all the others at least 40 days.</li>
+<li><b>Choose what each season is like.</b> Each season gets a mean vector in 2 or 3 variables. It points in a random direction, with length 0.7–1.3 Δ, where the contrast Δ is measured in daily-noise standard deviations. Seasons that follow each other, including across the year end, differ by more than 0.8 Δ. Non-neighbouring seasons may look alike, so one weather type can return later in the year.</li>
+<li><b>Let every year differ.</b> Shift each boundary independently by a random whole number of days in [−3, +3] every year.</li>
+<li><b>Make transitions gradual.</b> Smooth the step function of season means with a 10-day circular moving average, so each change is a 10-day linear ramp.</li>
+</ol>
+<h3>B. Generate the daily data</h3>
+<ol start="6">
+<li><b>Add weather.</b> Add AR(1) noise to every variable: x(t) = 0.6 x(t−1) + 0.8 ε(t), with ε ~ N(0, 1). The stationary standard deviation is 1, with realistic persistence from one day to the next. The noise restarts from zero each year.</li>
+<li><b>Build the record.</b> Generate 45 years of 365-day years, then delete 3% of days at random. All variables of a deleted day are removed together.</li>
+</ol>
+<h3>C. Test the pipeline</h3>
+<ol start="8">
+<li><b>Run it blind.</b> Run the 365-day climatology, 7-day circular smoothing, standardisation, K-means with k = 2–8 chosen by the inertia knee, and volatility-adaptive merging of runs no longer than W days. Settings are as in Section 2.4. The pipeline is never told how many seasons exist.</li>
+<li><b>Score against the answer key.</b> There are three scores. Exact count: the number of found chronological segments equals the number planted. Boundary error: the circular distance in days from each planted boundary to the nearest found boundary. Finally, the share of planted boundaries found within 7 days.</li>
+<li><b>Stress-test.</b> Run 9 scenarios, each changing one baseline setting, with 40 places each (4 season counts × 2 variable counts × 5 seeds). That makes 360 places in total.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+<h2>Results: reliable until the seasons are fainter than the daily weather</h2>
+<p class="cap"><b>Table 1.</b> Calendar year. <i>Exact count</i> is the number of places, out of 40, where the number of found seasons equals the number planted. <i>Median error</i> is the median, across places, of each place's median boundary error.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Scenario</th><th>Change from baseline</th><th class="r">Exact count (of 40)</th><th class="r">Median error (days)</th><th class="r">Boundaries within 7 d (%)</th></tr></thead>
+<tbody>
+<tr><td>Clear seasons (baseline)</td><td>none (Δ = 2 SD)</td><td class="r">38</td><td class="r">0.5</td><td class="r">98.6</td></tr>
+<tr><td>Weak contrast</td><td>Δ = 0.5 SD</td><td class="r">34</td><td class="r">1.5</td><td class="r">95.4</td></tr>
+<tr><td>Very weak contrast</td><td>Δ = 0.25 SD</td><td class="r">22</td><td class="r">3.5</td><td class="r">73.4</td></tr>
+<tr><td>Near-invisible contrast</td><td>Δ = 0.15 SD</td><td class="r">17</td><td class="r">6.0</td><td class="r">61.6</td></tr>
+<tr><td>Slow transitions</td><td>30-day ramps</td><td class="r">34</td><td class="r">2.0</td><td class="r">95.3</td></tr>
+<tr><td>Wandering boundaries</td><td>±10 d per year</td><td class="r">36</td><td class="r">1.0</td><td class="r">98.0</td></tr>
+<tr><td>Gappy record</td><td>40% of days missing</td><td class="r">36</td><td class="r">0.5</td><td class="r">98.1</td></tr>
+<tr><td>Short record</td><td>3 years</td><td class="r">38</td><td class="r">2.0</td><td class="r">97.8</td></tr>
+<tr><td>One short season</td><td>one season of 15–25 d</td><td class="r">0</td><td class="r">1.0</td><td class="r">72.6</td></tr>
+</tbody></table></div>
+<button class="copy" data-copy="t-results">Copy results text</button>
+<div class="ms" id="t-results">
+<p>In the baseline scenario, the pipeline recovered the exact number of seasons at 38 of 40 places. The median boundary error was 0.5 days, and 98.6% of planted boundaries were found within 7 days. Recovery stayed high with 30-day transitions (34/40), boundaries wandering ±10 days a year (36/40), 40% of days missing (36/40), only three years of data (38/40), and a contrast of half the daily-noise standard deviation (34/40). Performance fell as the contrast approached the noise level: 22/40 places at 0.25 SD and 17/40 at 0.15 SD. At 0.15 SD most failures were spurious extra segments.</p>
+<p>A season of only 15–25 days was never resolved as a separate segment. It was always absorbed into a neighbouring season, which is what the minimum-duration rule implies: any run no longer than W days (W ≥ 15) is merged. The remaining boundaries were still placed with a median error of 1 day. Places with six seasons were harder than places with three to five. Across the eight scenarios without the short season, six-season places had the exact count 64% of the time, against 84–86% for three to five seasons.</p>
+</div>
+<p class="note lim">What this simulation does and does not prove: it tests how many seasons are found and where their boundaries fall. It does not test the naming of winter, summer and monsoon; that part is checked against IMD monsoon dates in the case study.</p>
+</div></section>
+
+<section class="band" id="cycles"><div class="wrap">
+<h2>Non-yearly cycles: the same test inside a day, a week, a month and an 11-year cycle</h2>
+<p class="ans">Seasons were planted by the same rules inside seven kinds of cycle, with positions measured on the pipeline's 365 slots. The pipeline found the cycle itself, by FFT or from the boundaries, and then the seasons.</p>
+<button class="copy" data-copy="t-cyc">Copy methods text</button>
+<div class="ms" id="t-cyc">
+<h3>2.x.1 Planted seasons inside non-yearly cycles</h3>
+<p>The same test was repeated inside cycles other than the calendar year, using the package's cycle route. Positions within each cycle were expressed on the pipeline's 365 slots (slot = 1 + ⌊365 × fraction of the cycle elapsed⌋). The planting rules were unchanged: 3–6 seasons, equally often; every season at least 40 slots long; boundaries shifted by up to ±3 slots in every cycle; 10-slot linear transitions; and Δ = 2.</p>
+<p>There were seven scenarios: a day sampled hourly over 730 cycles, with the period either supplied or found by FFT; a week sampled hourly over 156 cycles; a lunar month of 29.53 days sampled daily over 124 cycles; and a half year of 182.6 days sampled daily over 90 cycles. The last was an irregular cycle sampled monthly over 22 cycles, run once with the boundaries supplied and once with them detected; its individual lengths varied uniformly by ±20% around 11 years (8.8–13.2 years). The first cycle started at a random phase relative to the sampling grid, and the record began and ended with part-cycles of noise only. AR(1) noise (φ = 0.6, unit variance) ran continuously across samples, and 3% of samples were deleted.</p>
+<p>For the regular cycles, the period was estimated by FFT, refined to the peak of the continuous spectrum, and the record was cut every period starting from the typical detected boundary. For the irregular cycle, the boundaries were either the true cycle starts or the minima of the smoothed first variable. The pipeline's cut can start anywhere in the cycle, so before scoring, the planted boundaries were rotated by the mean phase of the cut points. A boundary counted as found if it lay within 7 slots or one sampling step of the planted one, whichever was larger. Each scenario contained 40 places: 3, 4, 5 or 6 seasons × 2 or 3 variables × 5 seeds, giving 280 places in total.</p>
+</div>
+<p class="cap"><b>Table 3.</b> Seasons inside other cycles, 40 places per row. The boundary error is the median across places of each place's median error, in real time.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cycle</th><th>Sampling (per cycle)</th><th>Cycle given by</th><th class="r">Period found</th><th class="r">Exact count</th><th class="r">Median error</th><th class="r">Boundaries found</th></tr></thead>
+<tbody>
+<tr><td>Day (1 d)</td><td>hourly (24)</td><td>user's period</td><td class="r">given</td><td class="r">33/40</td><td class="r">6 min</td><td class="r">95.7%</td></tr>
+<tr><td>Day (1 d)</td><td>hourly (24)</td><td>FFT</td><td class="r">39/40</td><td class="r">34/40</td><td class="r">7 min</td><td class="r">95.9%</td></tr>
+<tr><td>Week (7 d)</td><td>hourly (168)</td><td>FFT</td><td class="r">39/40</td><td class="r">34/40</td><td class="r">14 min</td><td class="r">95.9%</td></tr>
+<tr><td>Lunar month (29.53 d)</td><td>daily (29.5)</td><td>FFT</td><td class="r">40/40</td><td class="r">37/40</td><td class="r">1.0 h</td><td class="r">98.7%</td></tr>
+<tr><td>Half year (182.6 d)</td><td>daily (183)</td><td>FFT</td><td class="r">37/40</td><td class="r">34/40</td><td class="r">6.4 h</td><td class="r">91.5%</td></tr>
+<tr><td>Irregular ~11 yr (8.8–13.2)</td><td>monthly (~132)</td><td>user's boundaries</td><td class="r">given</td><td class="r">39/40</td><td class="r">11 d</td><td class="r">100%</td></tr>
+<tr><td>Irregular ~11 yr (8.8–13.2)</td><td>monthly (~132)</td><td>detected minima</td><td class="r">–</td><td class="r lim">13/40</td><td class="r lim">107 d</td><td class="r lim">36.2%</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<button class="copy" data-copy="t-cycres">Copy results text</button>
+<div class="ms" id="t-cycres">
+<p>With regular cycles, the pipeline recovered the exact number of seasons at 33–37 of 40 places, similar to the weak-contrast level of the yearly experiment. Boundary errors were well below one sampling step: 6–7 min for an hourly-sampled day, 14 min for a week, 1 h for a daily-sampled lunar month and 6 h for a half year. The FFT found the period at 155 of 160 places; in the other five, a harmonic (P/2 or P/3) was much stronger than the fundamental. Errors in the count were almost always merges of two neighbouring seasons (28 of 29), and a three-season cycle was never over-counted. Merges were most frequent with six seasons in an hourly day, where a season can be only two to three samples long (5 of 10 correct).</p>
+<p>With the boundaries supplied, the irregular 11-year cycle was recovered at 39 of 40 places, with a median boundary error of 11 days. With boundaries taken from the minima of one variable, recovery fell to 13 of 40, because a season with a flat bottom has no sharp minimum and the detected cycle starts wander within it. For irregular cycles, we therefore recommend supplying the boundaries, or detecting them on a variable with a sharp turning point. In the sunspot case study, the detected minima matched the officially reported ones.</p>
+</div>
+</div>
+<div>
+<h3>Table 4. Planted against found (other cycles)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Planted \ found</th><th class="r">3</th><th class="r">4</th><th class="r">5</th><th class="r">6</th><th class="r">7</th></tr></thead>
+<tbody>
+<tr><td>3 seasons</td><td class="c diag">60</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td>4 seasons</td><td class="c">5</td><td class="c diag">55</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td>5 seasons</td><td class="c">0</td><td class="c">7</td><td class="c diag">53</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td>6 seasons</td><td class="c">1</td><td class="c">5</td><td class="c">10</td><td class="c diag">43</td><td class="c">1</td></tr>
+</tbody></table></div>
+<p class="note">The six scenarios with regular or supplied cycles, 60 places per row. Misses fall below the diagonal: seasons are merged, never invented.</p>
+<h3>What the simulation fixed in the package</h3>
+<ul>
+<li><b>The FFT picked a harmonic</b>, reporting 12 h for a day cycle and 91 days for a half year. It now prefers the fundamental.</li>
+<li><b>The FFT period was too coarse for a fixed cut</b>: 7.011 d for a 7-day week, drifting 1.7 days over 3 years. It is now refined.</li>
+<li><b>Records longer than 292 years crashed.</b> Fixed.</li>
+</ul>
+<p class="note">All real-data results were re-run and are identical: the sunspot period and minima, the Mohali daily cycle and the routing table. 81 tests pass.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="caption"><div class="wrap">
+<h2>Figure caption</h2>
+<button class="copy" data-copy="t-cap">Copy caption</button>
+<div class="ms" id="t-cap">
+<p><b>Figure 1.</b> Design of the planted-season simulation. (1) An artificial place is generated with known season boundaries (S1–S4, shaded). It has season-specific means, yearly boundary jitter, linear transitions, autoregressive daily noise and random gaps; one simulated year of one variable is shown. (2) The unchanged pipeline is run without being given the number of seasons. Here it finds four chronological seasons from k = 3 weather types, because type A occurs in two non-adjacent seasons (S2 and S4). (3) Each planted boundary is matched to the nearest detected boundary on the 365-day circle; the errors are 1, 0, 0 and 0 days. (4) Nine scenarios each change one baseline setting, and each contains 40 places. The example is place 2 of the baseline scenario, taken in run order and not selected for success. Results are given in Table 1.</p>
+</div>
+</div></section>
+
+<section class="band" id="ai"><div class="wrap">
+<h2>AI-use disclosure</h2>
+<button class="copy" data-copy="t-ai">Copy disclosure</button>
+<div class="ms" id="t-ai">
+<p><b>Use of AI tools.</b> Claude models (Anthropic), including Claude Opus 5.5 accessed through Claude Code, were used to help write and test the seasonprism software and the simulation code. They also generated Figure 1 through plotting code (matplotlib) run on the simulation outputs, and drafted parts of the text, which the authors revised. No figure was produced by a generative image model; every plotted value comes from the published code and data. The authors designed the study, checked all code and results, and take full responsibility for the content.</p>
+</div>
+<ul>
+<li>Wiley journals require AI use to be disclosed at submission, and they restrict generative-AI creation of research-data figures. Check the <i>International Journal of Climatology</i> Guide for Authors for where the statement goes.</li>
+<li>If anyone on the team used other AI tools, add them, for example for drafting manuscript text or the Chandigarh analysis.</li>
+</ul>
+</div></section>
+
+<section class="band" id="script"><div class="wrap">
+<h2>The script: how the data are made, the seasons planted and the package scored</h2>
+<p>One file, <a href="simulate_planted_seasons.py"><code>simulate_planted_seasons.py</code></a> (249 lines), runs both experiments. It needs only <code>seasonprism</code>, <code>numpy</code> and <code>pandas</code>, and takes about 2 minutes on 8 cores. It writes the two results files and prints Tables 1–3. The functions are copied verbatim from the validation code, and a fresh run reproduced both results files row for row.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Function</th><th>What it does</th><th>Steps in the text</th></tr></thead>
+<tbody>
+<tr><td><code>synthetic_site</code></td><td>Draws the season boundaries and season means, shifts the boundaries each year, ramps the transitions, adds AR(1) noise, deletes days</td><td>1–7 (calendar year)</td></tr>
+<tr><td><code>SYN_CASES</code></td><td>The nine calendar-year scenarios and their settings</td><td>Table 1</td></tr>
+<tr><td><code>synthetic_one</code></td><td>Runs <code>climatology</code> and <code>discover</code> blind, then scores the count and the boundary errors</td><td>8–9</td></tr>
+<tr><td><code>plant_seasons</code>, <code>synthetic_cycle_site</code></td><td>The same planting inside a day, week, month or irregular multi-year cycle</td><td>other cycles</td></tr>
+<tr><td><code>CYCLE_CASES</code>, <code>cycle_synthetic_one</code></td><td>The seven cycle scenarios; finds the cycle (FFT, period or boundaries), runs the package blind, rotates the planted boundaries to the package's cut and scores</td><td>Table 3</td></tr>
+<tr><td><code>segment_starts</code>, <code>circ_dist</code></td><td>Season start days from the package output; distance on the 365-day circle</td><td>scoring</td></tr>
+<tr><td><code>__main__</code></td><td>40 places per scenario (3–6 seasons × 2–3 variables × 5 seeds), fixed seeds, writes the CSVs, prints the tables</td><td>step 10</td></tr>
+</tbody></table></div>
+<button class="copy" data-copy="t-code">Copy the script</button>
+<pre id="t-code" style="max-height:70vh"><code>&quot;&quot;&quot;Planted-season simulation for the seasonprism manuscript: how the data are made, how the
+seasons are planted, how the package is run blind and how it is scored.
+
+    pip install seasonprism             # or: pip install seasonprism-0.2.0-py3-none-any.whl
+    python simulate_planted_seasons.py  # both experiments; a few minutes on 8 cores
+
+Writes synthetic_recovery.csv (calendar year, 9 scenarios x 40 places) and
+synthetic_cycle_recovery.csv (other cycles, 7 scenarios x 40 places), then prints Tables 1-3.
+The functions are copied verbatim from validation/run_validation.py (stages ``synthetic`` and
+``cycle_synthetic``), so the numbers are the same as in the report.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import os
+
+os.environ.setdefault(&quot;OMP_NUM_THREADS&quot;, &quot;1&quot;)  # one BLAS thread per worker
+from multiprocessing import Pool
+
+import numpy as np
+import pandas as pd
+
+import seasonprism as sprism
+from seasonprism.seasons import circular_smooth
+
+
+# ------------------------------------------------------------------ scoring helpers
+def circ_dist(a, b):
+    return np.abs((np.asarray(a, float) - np.asarray(b, float) + 182.5) % 365.0 - 182.5)
+
+
+def segment_starts(fit):
+    &quot;&quot;&quot;Circular boundary DOYs (start of each chronological segment).&quot;&quot;&quot;
+    if fit.get(&quot;k&quot;) is None:
+        return np.array([])
+    segs = fit[&quot;segments&quot;]
+    starts = [s[&quot;start_doy&quot;] for s in segs]
+    if len(segs) &gt; 1 and segs[0][&quot;cluster_id&quot;] == segs[-1][&quot;cluster_id&quot;]:
+        starts = starts[1:]  # first and last linear runs are one circular segment
+    return np.asarray(starts, dtype=float)
+
+
+# ------------------------------------------------------------------ 1. calendar year
+def synthetic_site(seed, n_seg, separation, ramp_days, jitter_days, missing, n_vars, years, min_len=40):
+    &quot;&quot;&quot;Daily series with planted seasons. Returns (daily frame, true boundary DOYs, variable names).
+
+    Each season has its own mean vector (``separation`` x daily-noise sd apart); seasons
+    blend linearly over ``ramp_days``; each year&#x27;s boundaries move by up to +/-``jitter_days``;
+    daily weather is AR(1) noise with sd 1; ``missing`` of days are deleted at random.
+    &quot;&quot;&quot;
+    rng = np.random.default_rng(seed)
+    while True:  # random circular boundaries; every season &gt;= 40 days, or exactly one short one
+        b = np.sort(rng.choice(np.arange(1, 366), n_seg, replace=False))
+        lens = np.diff(np.r_[b, b[0] + 365])
+        if min_len &gt;= 40 and lens.min() &gt;= 40:
+            break
+        if min_len &lt; 40 and min_len &lt;= lens.min() &lt;= min_len + 10 and np.sort(lens)[1] &gt;= 40:
+            break
+    centers = []
+    for i in range(n_seg):  # adjacent seasons must differ; a season may recur non-adjacently
+        while True:
+            c = rng.normal(0, 1, n_vars)
+            c = c / np.linalg.norm(c) * separation * rng.uniform(0.7, 1.3)
+            if i == 0 or np.linalg.norm(c - centers[-1]) &gt; separation * 0.8:
+                if i &lt; n_seg - 1 or np.linalg.norm(c - centers[0]) &gt; separation * 0.8:
+                    break
+        centers.append(c)
+    centers = np.array(centers)
+    names = [f&quot;var{j}&quot; for j in range(n_vars)]
+    frames, t0 = [], pd.Timestamp(&quot;1981-01-01&quot;)
+    for yi in range(years):
+        t = pd.date_range(t0 + pd.DateOffset(years=yi), periods=365, freq=&quot;D&quot;)
+        doy = np.arange(1, 366)
+        bj = b + rng.integers(-jitter_days, jitter_days + 1, n_seg)  # this year&#x27;s boundaries (sorted, gaps &gt;= 40 d)
+        season = (np.searchsorted(bj, doy, side=&quot;right&quot;) - 1) % n_seg  # days before bj[0] belong to the last season
+        step = centers[season]
+        # a circular moving average turns each step into a linear ramp of ramp_days
+        x = np.column_stack([circular_smooth(step[:, j], ramp_days) for j in range(n_vars)])
+        noise = np.zeros((365, n_vars))
+        e = rng.normal(0, 1, (365, n_vars))
+        for k in range(1, 365):  # AR(1) daily weather noise, sd 1
+            noise[k] = 0.6 * noise[k - 1] + 0.8 * e[k]
+        f = pd.DataFrame(x + noise, columns=names)
+        f.insert(0, &quot;time&quot;, t)
+        frames.append(f)
+    df = pd.concat(frames, ignore_index=True)
+    df.loc[rng.random(len(df)) &lt; missing, names] = np.nan
+    return df, np.sort(b).astype(float), names
+
+
+SYN_CASES = [  # (label, separation in daily-noise sd, ramp days, jitter, missing fraction, years, shortest season)
+    (&quot;clear seasons&quot;, 2.0, 10, 3, 0.03, 45, 40),
+    (&quot;weak contrast (0.5 sd)&quot;, 0.5, 10, 3, 0.03, 45, 40),
+    (&quot;very weak contrast (0.25 sd)&quot;, 0.25, 10, 3, 0.03, 45, 40),
+    (&quot;near-invisible contrast (0.15 sd)&quot;, 0.15, 10, 3, 0.03, 45, 40),
+    (&quot;slow 30-day transitions&quot;, 2.0, 30, 3, 0.03, 45, 40),
+    (&quot;boundaries wander +/-10 d a year&quot;, 2.0, 10, 10, 0.03, 45, 40),
+    (&quot;40% of days missing&quot;, 2.0, 10, 3, 0.40, 45, 40),
+    (&quot;only 3 years of data&quot;, 2.0, 10, 3, 0.03, 3, 40),
+    (&quot;one season only 15-25 days long&quot;, 2.0, 10, 3, 0.03, 45, 15),
+]
+
+
+def synthetic_one(task):
+    seed, case, n_seg, n_vars = task
+    label, sep, ramp, jit, miss, years, min_len = case
+    df, truth, names = synthetic_site(seed, n_seg, sep, ramp, jit, miss, n_vars, years, min_len)
+    prof, _ = sprism.climatology(df, names)
+    fit = sprism.discover(prof, names)
+    found = segment_starts(fit)
+    row = {&quot;seed&quot;: seed, &quot;case&quot;: label, &quot;true_seasons&quot;: n_seg, &quot;n_vars&quot;: n_vars, &quot;k&quot;: fit[&quot;k&quot;],
+           &quot;found_seasons&quot;: len(found) if fit[&quot;k&quot;] is not None else np.nan}
+    if len(found):
+        err = [circ_dist(x, found).min() for x in truth]
+        row.update({&quot;median_abs_boundary_error_days&quot;: float(np.median(err)),
+                    &quot;max_abs_boundary_error_days&quot;: float(np.max(err)),
+                    &quot;boundaries_within_7d_pct&quot;: 100 * float(np.mean(np.array(err) &lt;= 7))})
+    return row
+
+
+# ------------------------------------------------------------------ 2. other cycles
+def plant_seasons(rng, n_seg, n_vars, separation, min_len=40):
+    &quot;&quot;&quot;Season start slots (1..365) and mean vectors: the same rules as ``synthetic_site``.&quot;&quot;&quot;
+    while True:
+        b = np.sort(rng.choice(np.arange(1, 366), n_seg, replace=False))
+        if np.diff(np.r_[b, b[0] + 365]).min() &gt;= min_len:
+            break
+    centers = []
+    for i in range(n_seg):
+        while True:
+            c = rng.normal(0, 1, n_vars)
+            c = c / np.linalg.norm(c) * separation * rng.uniform(0.7, 1.3)
+            if i == 0 or np.linalg.norm(c - centers[-1]) &gt; separation * 0.8:
+                if i &lt; n_seg - 1 or np.linalg.norm(c - centers[0]) &gt; separation * 0.8:
+                    break
+        centers.append(c)
+    return b, np.array(centers)
+
+
+def synthetic_cycle_site(seed, n_seg, n_vars, period_days, step, n_cycles, length_spread=0.0,
+                         separation=2.0, ramp_slots=10, jitter_slots=3, missing=0.03):
+    &quot;&quot;&quot;Planted seasons inside a non-yearly cycle. Returns (frame indexed by time, true start slots, cycle starts).
+
+    Positions inside each cycle are the package&#x27;s 365 slots, so the season rules match the yearly
+    simulation (seasons &gt;= 40 slots, jitter +/-3 slots per cycle, 10-slot ramps). Cycle lengths are
+    ``period_days`` x U(1 - spread, 1 + spread); spread 0 = a strictly regular cycle. Noise is one
+    AR(1) series over all samples (phi 0.6, SD 1); ``missing`` of the samples are deleted.
+    &quot;&quot;&quot;
+    rng = np.random.default_rng(seed)
+    b, centers = plant_seasons(rng, n_seg, n_vars, separation)
+    t0 = pd.Timestamp(&quot;1750-01-01&quot;) + pd.Timedelta(days=float(rng.uniform(0, period_days)))  # phase not on the grid
+    lengths = period_days * rng.uniform(1 - length_spread, 1 + length_spread, n_cycles)
+    starts = t0 + pd.to_timedelta(np.r_[0, np.cumsum(lengths)], unit=&quot;D&quot;)
+    times = pd.date_range(pd.Timestamp(&quot;1750-01-01&quot;), starts[-1] + pd.Timedelta(days=period_days / 3), freq=step)
+    signal = np.empty((n_cycles, 365, n_vars))
+    slots = np.arange(1, 366)
+    for i in range(n_cycles):
+        bj = b + rng.integers(-jitter_slots, jitter_slots + 1, n_seg)
+        step_means = centers[(np.searchsorted(bj, slots, side=&quot;right&quot;) - 1) % n_seg]
+        signal[i] = np.column_stack([circular_smooth(step_means[:, j], ramp_slots) for j in range(n_vars)])
+    ci = starts.searchsorted(times, side=&quot;right&quot;) - 1
+    inside = (ci &gt;= 0) &amp; (ci &lt; n_cycles)
+    x = np.zeros((len(times), n_vars))  # outside the planted cycles: noise only (unfinished cycles at the ends)
+    c = ci[inside]
+    frac = np.asarray((times[inside] - starts[c]) / (starts[c + 1] - starts[c]), float)
+    x[inside] = signal[c, np.minimum((frac * 365).astype(int), 364)]
+    e = rng.normal(0, 1, x.shape)
+    for k in range(1, len(x)):
+        e[k] = 0.6 * e[k - 1] + 0.8 * e[k]
+    e[0] = 0.0
+    names = [f&quot;var{j}&quot; for j in range(n_vars)]
+    df = pd.DataFrame(x + e, index=times, columns=names)
+    df[rng.random(len(df)) &lt; missing] = np.nan
+    return df, b.astype(float), starts
+
+
+CYCLE_CASES = [  # (label, period days, time step, cycles, length spread, how the cycle is given)
+    (&quot;day cycle, hourly data, period given (1 d)&quot;, 1.0, &quot;h&quot;, 730, 0.0, &quot;period&quot;),
+    (&quot;day cycle, hourly data, period by FFT&quot;, 1.0, &quot;h&quot;, 730, 0.0, &quot;fft&quot;),
+    (&quot;week cycle, hourly data, period by FFT&quot;, 7.0, &quot;h&quot;, 156, 0.0, &quot;fft&quot;),
+    (&quot;lunar month (29.53 d), daily data, period by FFT&quot;, 29.53, &quot;D&quot;, 124, 0.0, &quot;fft&quot;),
+    (&quot;half year (182.6 d), daily data, period by FFT&quot;, 182.6, &quot;D&quot;, 90, 0.0, &quot;fft&quot;),
+    (&quot;irregular ~11-yr cycle (8.8-13.2 yr), monthly data, user gives boundaries&quot;, 4018.0, &quot;MS&quot;, 22, 0.2, &quot;boundaries&quot;),
+    (&quot;irregular ~11-yr cycle (8.8-13.2 yr), monthly data, boundaries auto-detected&quot;, 4018.0, &quot;MS&quot;, 22, 0.2, &quot;auto&quot;),
+]
+
+
+def cycle_synthetic_one(task):
+    seed, case, n_seg, n_vars = task
+    label, P, step, n_cyc, spread, how = case
+    df, truth, starts = synthetic_cycle_site(seed, n_seg, n_vars, P, step, n_cyc, spread)
+    names = list(df.columns)
+    kw = {&quot;period&quot;: {&quot;period_days&quot;: P, &quot;fixed&quot;: True}, &quot;fft&quot;: {&quot;fixed&quot;: True},
+          &quot;boundaries&quot;: {&quot;boundaries&quot;: starts}, &quot;auto&quot;: {}}[how]
+    row = {&quot;seed&quot;: seed, &quot;case&quot;: label, &quot;true_seasons&quot;: n_seg, &quot;n_vars&quot;: n_vars, &quot;period_true_days&quot;: P}
+    try:
+        out, info = sprism.prepare_cycle(df, names[0], **kw)
+    except ValueError as exc:
+        return {**row, &quot;error&quot;: str(exc)}
+    row.update(period_found_days=info[&quot;period_days&quot;], route=info[&quot;route&quot;])
+    if info[&quot;route&quot;] != &quot;cycle&quot;:
+        return row
+    prof, _ = sprism.climatology(out, names, min_valid_doys=info[&quot;min_valid_doys&quot;])
+    fit = sprism.discover(prof, names)
+    found = segment_starts(fit)
+    row.update(k=fit[&quot;k&quot;], found_seasons=len(found) if fit[&quot;k&quot;] is not None else np.nan)
+    if not len(found):
+        return row
+    # the fold starts wherever its boundaries fall; express the planted starts in the fold&#x27;s slots
+    fb, starts = pd.DatetimeIndex(info[&quot;boundaries&quot;]).as_unit(&quot;ns&quot;), starts.as_unit(&quot;ns&quot;)  # one time unit for both
+    j = np.clip(starts.searchsorted(fb, side=&quot;right&quot;) - 1, 0, len(starts) - 2)
+    ph = np.asarray((fb - starts[j]) / (starts[j + 1] - starts[j]), float) * 365
+    offset = np.angle(np.exp(2j * np.pi * ph / 365).mean()) % (2 * np.pi) / (2 * np.pi) * 365
+    err = np.array([circ_dist((t - offset) % 365, found).min() for t in truth])
+    step_slots = 365 * (pd.Timedelta(1, step) if step != &quot;MS&quot; else pd.Timedelta(days=30.44)) / pd.Timedelta(days=P)
+    tol = max(7.0, float(step_slots))
+    row.update({&quot;median_abs_boundary_error_slots&quot;: float(np.median(err)),
+                &quot;median_abs_boundary_error_days&quot;: float(np.median(err)) * P / 365,
+                &quot;max_abs_boundary_error_slots&quot;: float(err.max()),
+                &quot;one_time_step_slots&quot;: float(step_slots),
+                &quot;boundaries_within_tol_pct&quot;: 100 * float(np.mean(err &lt;= tol))})
+    return row
+
+
+# ------------------------------------------------------------------ run and summarise
+SEASONS_X_VARS = [(n, v) for n in (3, 4, 5, 6) for v in (2, 3)] * 5  # 40 places per scenario
+
+
+def summary(d, err_col=&quot;median_abs_boundary_error_days&quot;, within=&quot;boundaries_within_7d_pct&quot;):
+    d = d.assign(exact=d.found_seasons == d.true_seasons)
+    return d.groupby(&quot;case&quot;, sort=False).agg(exact_of_40=(&quot;exact&quot;, &quot;sum&quot;),
+                                             median_error_days=(err_col, &quot;median&quot;),
+                                             boundaries_found_pct=(within, &quot;mean&quot;)).round(3)
+
+
+if __name__ == &quot;__main__&quot;:
+    yearly = [(1000 * ci + s, case, n, v) for ci, case in enumerate(SYN_CASES) for s, (n, v) in enumerate(SEASONS_X_VARS)]
+    cycles = [(50_000 + 1000 * ci + s, case, n, v) for ci, case in enumerate(CYCLE_CASES) for s, (n, v) in enumerate(SEASONS_X_VARS)]
+    with Pool(max(1, (os.cpu_count() or 2) - 2)) as p:
+        y = pd.DataFrame(p.map(synthetic_one, yearly, chunksize=4))
+        c = pd.DataFrame(p.map(cycle_synthetic_one, cycles, chunksize=2))
+    y.to_csv(&quot;synthetic_recovery.csv&quot;, index=False)
+    c.to_csv(&quot;synthetic_cycle_recovery.csv&quot;, index=False)
+    pd.set_option(&quot;display.width&quot;, 200)
+    pd.set_option(&quot;display.max_columns&quot;, 10)
+    print(&quot;Table 1  calendar year\n&quot;, summary(y))
+    no_short = y[y.case != &quot;one season only 15-25 days long&quot;]
+    print(&quot;\nTable 2  planted (rows) vs found (columns), calendar year without the short-season scenario\n&quot;,
+          pd.crosstab(no_short.true_seasons, no_short.found_seasons))
+    print(&quot;\nTable 3  other cycles\n&quot;, summary(c, within=&quot;boundaries_within_tol_pct&quot;))
+</code></pre>
+</div></section>
+
+<section class="band" id="repro"><div class="wrap">
+<h2>Reproduce</h2>
+<pre><code>cd seasonprism/validation
+python run_validation.py --stage synthetic         # results/synthetic_recovery.csv
+python run_validation.py --stage cycle_synthetic   # results/synthetic_cycle_recovery.csv
+python make_schematic.py                     # manuscript/fig_simulation_schematic.{pdf,svg,png}
+cd manuscript && python make_test_grid.py    # manuscript/fig_planted_vs_found_grid.png</code></pre>
+<p class="note">Generators: <code>synthetic_site</code> / <code>SYN_CASES</code> (yearly) and <code>synthetic_cycle_site</code> / <code>CYCLE_CASES</code> (other cycles) in <code>run_validation.py</code>. The figure's example place is regenerated from the same seed and gives the same result as the recorded run.</p>
+</div></section>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const el = document.getElementById(b.dataset.copy), label = b.textContent;
+      try { await navigator.clipboard.writeText(el.innerText.trim()); b.textContent = 'Copied'; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: press Ctrl+C'; }
+      setTimeout(() => { b.textContent = label; }, 2200);
+    });
+  }
+}
+</script>
+</body>
+</html>

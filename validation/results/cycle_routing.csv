@@ -1,0 +1,5 @@
+data,period from,route,period_days,peak_to_floor,seconds,complete_cycles,k,seasons
+"Mohali hourly, 45 years",period by FFT,calendar,365.244,82.1,0.2,,,
+"Mohali hourly, 45 years",user gives 1 day (fixed 24 h cut),cycle,1.0,,1.1,16436.0,4.0,5.0
+"Mohali hourly, 2024 only",period by FFT,cycle,1.0,35.1,0.2,364.0,4.0,4.0
+"Sunspot number, monthly, 1749-2025",period by FFT,cycle,4060.3,6.8,,,,

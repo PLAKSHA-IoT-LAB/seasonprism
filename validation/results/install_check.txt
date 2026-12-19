@@ -1,0 +1,28 @@
+# Install check, 2026-12-10 17:33 (machine otherwise idle)
+## 1. new empty environment
+Python 3.11.9
+pip        24.0
+setuptools 65.5.0
+## 2. pip install seasonprism-0.2.0-py3-none-any.whl (dependencies come from PyPI automatically)
+
+kneed           0.9.0
+numpy           2.4.6
+pandas          3.1.2
+scikit-learn    1.9.1
+scipy           1.17.1
+seasonprism     0.2.0
+## 3. README example on a real location (Abu, Rajasthan)
+seasonprism 0.2.0 imported from the new environment's site-packages
+valid DOYs 365, k = 3, 4 seasons, 0.44 s
+  segment DOY 1 - 69  cluster 0
+  segment DOY 70 - 180  cluster 1
+  segment DOY 181 - 254  cluster 2
+  segment DOY 255 - 306  cluster 1
+  segment DOY 307 - 365  cluster 0
+  roles: 3_of_3_core_seasons_identified {'winter_start': 307.0, 'winter_end': 69.0, 'summer_start': 70.0, 'summer_end': 180.0, 'monsoon_start': 181.0, 'monsoon_end': 254.0}
+  annual temperature 1981-2024: AR(1)-GLS slope 0.13 C/decade, p = 0.0901
+  clear error on empty input: profile is None: climatology() found too few observed days of year (fewer than min_valid_doys); check the time column and data coverage.
+## 4. any-cycle route (new in 0.2.0), same file
+  prepare_cycle(period by FFT): route calendar, period 364.6 days -> calendar day of year, as above
+  prepare_cycle(period_days=182.6): route cycle, 90 half-year cycles, k = 4
+  ticks: ['0 mo', '1 mo', '2 mo', '3 mo', '4 mo', '5 mo']

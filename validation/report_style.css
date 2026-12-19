@@ -1,0 +1,75 @@
+/* VOICE work: a package report for a mentor, a professor and reviewers new to the method; calm, exact, plain
+   IDEA a scientific plate series, same house style as the sunspot report: finding first, then numbered evidence
+   PICTURE four pictured steps of the method on real Mohali weather, data to seasons, across the first screen
+   COLOUR white ground, ink #10131a, prussian #0b4f8a for the package, carmine #c1121f for contrasts and caveats
+   TYPE Literata display + Literata text
+   LAYOUT title, lede and four key figures, then the four steps in a row (two on a phone); sections below with text beside its figure */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5a6070,#9aa1b0);--rule:light-dark(#dde0e6,#2a2f3a);--panel:light-dark(#f6f7f9,#161a22);--car:light-dark(#c1121f,#ff5a63);--pru:light-dark(#0b4f8a,#6fb1f0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.07;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700;max-width:22ch}
+h2{font-size:clamp(23px,2.7vw,31px);line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance;font-weight:600;max-width:34ch}
+h2.small{font-size:19px;margin:0 0 10px;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:26px 0 8px;font-weight:600}
+p{margin:0 0 14px;max-width:70ch}
+.lede{font-size:19px;max-width:64ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin:24px 0 28px}
+.figs div{padding:14px 16px 14px 0}
+.figs b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:700;white-space:nowrap;color:var(--pru)}
+.figs span{font-size:14px;color:var(--mute);display:block;max-width:22ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps figure{margin:0;background:#fff;border:1px solid var(--rule);padding:8px 8px 10px}
+.steps img{display:block;width:100%;height:auto}
+.steps figcaption{font-size:14px;line-height:1.4;color:#10131a;margin-top:6px}
+.steps figcaption b{display:block;font-size:15px}
+nav.scroll{display:flex;gap:4px 20px;overflow-x:auto;white-space:nowrap;border-block:1px solid var(--rule);padding:10px max(5vw,16px);font-size:15px;background:var(--bg)}
+nav.scroll a{color:var(--pru);text-decoration:none;flex:none}
+nav.scroll a:hover,nav.scroll a:focus-visible{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+section.band{border-bottom:1px solid var(--rule)}
+section:nth-of-type(even){background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.two>div>h3:first-child{margin-top:4px}
+.note+.two,.cap+.two,table+.two,.scroll+.two{margin-top:28px}
+.chart{border:1px solid var(--rule);background:var(--bg);padding:16px clamp(12px,2vw,20px) 12px}
+.chart h3{margin:0 0 10px;font-size:16px}
+.brow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.3}
+.brow .trk{height:12px;background:var(--panel)}
+.brow .trk i{display:block;height:100%;border-radius:0 4px 4px 0}
+.brow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 8px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.drow{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) minmax(0,1fr);gap:0;align-items:center;padding:6px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.25}
+.drow small{display:block;color:var(--mute);font-size:12.5px}
+.drow .l,.drow .r{display:flex;align-items:center;gap:6px;height:16px}
+.drow .l{flex-direction:row-reverse;border-right:1px solid var(--ink);padding-right:2px}
+.drow .r{padding-left:2px}
+.drow i{display:block;height:12px}
+.drow .l i{background:var(--pru);border-radius:4px 0 0 4px}
+.drow .r i{background:var(--car);border-radius:0 4px 4px 0}
+.drow b{font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.cap{font-size:14px;color:var(--mute);margin:0 0 18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 14px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:1px solid var(--ink)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plate{background:#fff;border:1px solid var(--rule);padding:8px;margin:6px 0 10px}
+.plate img{display:block;width:100%;height:auto}
+ul{padding-left:1.2em;max-width:70ch}
+li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere;background:var(--panel);padding:1px 4px}
+pre{overflow-x:auto;background:var(--panel);padding:14px;font-size:13.5px;line-height:1.5;border:1px solid var(--rule);margin:4px 0 0}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.terms{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:8px 24px;margin:0;max-width:980px}
+.terms dt{font-weight:600}
+.terms dd{margin:0;color:var(--ink)}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.brow{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.8em;font-size:13px}.drow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) minmax(0,1fr);font-size:13px}.terms{grid-template-columns:minmax(0,1fr)}.terms dd{margin-bottom:8px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:600}}

@@ -38,13 +38,13 @@ Extract it as one directory. Keep the launcher ONE LEVEL ABOVE source_modules/:
       source_modules/
           parallel_panindia_fft_features_0.py
           panindia_feature_space_ranker_1.py
-          plot_panindia_zones_vs_elevation_2(1).py
+          plot_panindia_zones_vs_elevation_2.py
           pan_india_sections_joint_trend_chronological_updated_4.py
           pan_india_temp_rain_all_available_years_gap_aware_final_3.py
           mohali_daily_aggregate_case_study_section_5.py
           spatial_radius_interpol_6.py
           chand_poll_7.py
-          pan_india_summary_report_1981_2025_runlast (1).py
+          pan_india_summary_report_1981_2025_runlast.py
 
 The package may be located inside or outside the workspace.
 
@@ -132,7 +132,7 @@ CANONICAL MODULE NUMBERING (SOURCE FILENAMES WERE RETAINED)
 -----------------------------------------------------------
 Module 0: parallel_panindia_fft_features_0.py
 Module 1: panindia_feature_space_ranker_1.py
-Module 2: plot_panindia_zones_vs_elevation_2(1).py
+Module 2: plot_panindia_zones_vs_elevation_2.py
 Module 3: pan_india_sections_joint_trend_chronological_updated_4.py
           Sections 3-4 and Table II, despite legacy filename suffix '_4'.
 Module 4: pan_india_temp_rain_all_available_years_gap_aware_final_3.py
@@ -140,7 +140,7 @@ Module 4: pan_india_temp_rain_all_available_years_gap_aware_final_3.py
 Module 5: mohali_daily_aggregate_case_study_section_5.py
 Module 6: spatial_radius_interpol_6.py
 Module 7: chand_poll_7.py
-Final:    pan_india_summary_report_1981_2025_runlast (1).py
+Final:    pan_india_summary_report_1981_2025_runlast.py
 
 SCIENTIFIC CONSISTENCY NOTES
 ----------------------------
