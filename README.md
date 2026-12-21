@@ -89,7 +89,9 @@ Each returns a matplotlib Figure. Requires `seasonprism[plots]`.
 ## Any cycle, not only the calendar year
 
 Every cycle is spread over the same 365 slots, so `climatology` and `discover` work
-unchanged. The cycle can be found from the data or given by you.
+unchanged. The cycle can be found from the data or given by you. Worked example:
+[the seasons of the 11-year solar cycle](https://github.com/PLAKSHA-IoT-LAB/seasonprism/tree/main/validation/sunspot),
+with the data and a script to run.
 
 ```python
 out, info = sprism.prepare_cycle(df, signal="ssn")                   # period found by FFT

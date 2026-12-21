@@ -18,7 +18,7 @@ only if Module 0 produced a nonempty FFT table in this run. The summary starts
 only if canonical Module 3 produced the four required fresh tables; it waits
 for Module 4 to finish to include its optional coverage audit when available.
 Failures are logged and do not stop unrelated modules. This does not change
-any scientific algorithm. For more details see README.txt.
+any scientific algorithm. For more details see README.md.
 
 IMPORTANT historical filename crosswalk:
   canonical Module 3 (Sections 3-4/Table II): source filename ends in _4.py;

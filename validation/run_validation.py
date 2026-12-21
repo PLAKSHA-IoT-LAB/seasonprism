@@ -530,7 +530,7 @@ def main():
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument("--stage", nargs="*", default=["pooled", "trends", "spatial", "features", "synthetic",
                                                    "robust", "mohali", "annual", "cycles", "cycle_synthetic"])
-    ap.add_argument("--sunspot", default=str(ROOT / "sunspot"))
+    ap.add_argument("--sunspot", default=str(HERE / "sunspot"))
     ARGS = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     names = sorted(p.stem for p in Path(ARGS.cache).glob("*.pkl"))

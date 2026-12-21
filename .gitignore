@@ -9,3 +9,4 @@ dist/
 *.log
 *.zip
 .env
+validation/sunspot/data/raw/

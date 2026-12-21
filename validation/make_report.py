@@ -22,7 +22,7 @@ from run_validation import CYCLE_VARS, MOHALI_SPACES, ROOT, load_mohali
 
 HERE = Path(__file__).resolve().parent
 R = HERE / "results"
-SUN = ROOT / "sunspot"
+SUN = HERE / "sunspot"
 INK, MUTE, RULE, CAR, PRU = "#10131a", "#5a6070", "#dde0e6", "#c1121f", "#0b4f8a"
 # validated categorical slots (dataviz reference palette, light): blue, orange, aqua, yellow, magenta
 BLUE, ORANGE, AQUA, YELLOW, MAGENTA = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"

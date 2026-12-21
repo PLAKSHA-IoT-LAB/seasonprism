@@ -68,7 +68,7 @@ routing = pd.read_csv(R / "cycle_routing.csv")
 day_seasons = pd.read_csv(R / "cycle_daily_seasons.csv")
 day_prof = pd.read_csv(R / "cycle_daily_profile.csv")
 day_bounds = pd.to_datetime(pd.read_csv(R / "cycle_daily_boundaries.csv").boundary)
-SUN = ROOT / "sunspot/results"
+SUN = Path("sunspot/results")
 sun_seasons = pd.read_csv(SUN / "seasons.csv")
 
 EVENTS = ["winter_start", "winter_end", "summer_start", "summer_end", "monsoon_start", "monsoon_end"]
