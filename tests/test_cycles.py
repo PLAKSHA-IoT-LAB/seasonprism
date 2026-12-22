@@ -8,7 +8,7 @@ import pytest
 import seasonprism as sprism
 
 RNG = np.random.default_rng(0)
-SUNSPOT = Path(__file__).resolve().parents[1] / "validation" / "sunspot"
+SUNSPOT = Path(__file__).resolve().parents[1] / "examples" / "sunspot"
 
 
 def _irregular(lengths_days, freq, noise=0.05):

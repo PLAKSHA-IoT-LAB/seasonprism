@@ -2,8 +2,7 @@
 
     python make_report.py        # after run_validation.py and pytest (results/pytest_equivalence.txt)
 
-Every number on the page is read or computed here from results/, data/ and the sunspot folder;
-the technical notebook (validation_report.html) shows the full working.
+Every number on the page is read or computed here from results/, data/ and examples/sunspot.
 """
 from __future__ import annotations
 
@@ -22,7 +21,7 @@ from run_validation import CYCLE_VARS, MOHALI_SPACES, ROOT, load_mohali
 
 HERE = Path(__file__).resolve().parent
 R = HERE / "results"
-SUN = HERE / "sunspot"
+SUN = HERE.parent / "examples" / "sunspot"
 INK, MUTE, RULE, CAR, PRU = "#10131a", "#5a6070", "#dde0e6", "#c1121f", "#0b4f8a"
 # validated categorical slots (dataviz reference palette, light): blue, orange, aqua, yellow, magenta
 BLUE, ORANGE, AQUA, YELLOW, MAGENTA = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"
@@ -418,7 +417,7 @@ out, info = sprism.prepare_cycle(df, "x", period_days=1, fixed=True)
 profile, _ = sprism.climatology(out, cols, min_valid_doys=info["min_valid_doys"])
 summary, dates = sprism.season_times(sprism.discover(profile), info["boundaries"])</code></pre>
 </div><div>
-<p><b>Where things are.</b> The package source and tests are in <code>seasonprism/</code>; this report is <code>validation/seasonprism_report.html</code>; the full working behind every number, with code, is the technical appendix <code>validation/validation_report.html</code>.</p>
+<p><b>Where things are.</b> The package source and tests are in <code>src/</code> and <code>tests/</code>; this report is <code>validation/seasonprism_report.html</code>; the worked sunspot example is in <code>examples/sunspot/</code>.</p>
 <p><b>To rebuild:</b> <code>python run_validation.py</code>, then <code>pytest ../tests -v</code> (with <code>SEASONPRISM_DAILY_CACHE</code> set for the real-location checks), then <code>python make_report.py</code>.</p>
 <p class="note">Data: 1,163 ERA5 daily series across India (1981-2025), Mohali hourly (1981-2025), IMD normal dates for 140 cities (Pai et al., 2020, MAUSAM 71(4)), SILSO sunspot number and OMNI2 solar-wind data.</p>
 </div></div>
