@@ -151,6 +151,13 @@ those scripts.
 ```bash
 pip install -e ".[test]" && pytest     # from a clone of the repository
 ```
+## Authors & Credits
+
+Developed by research staff and students at Plaksha University:
+
+Lead Architect: Pranoy Ghosh
+Student Co-Developer: Sandeep Ram Lekshmanan
+Contributors: Research staff and students at Plaksha University
 
 ## Citation
 
