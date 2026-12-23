@@ -156,8 +156,10 @@ pip install -e ".[test]" && pytest     # from a clone of the repository
 Developed by research staff and students at Plaksha University:
 
 Lead Architect: Pranoy Ghosh
+
 Student Co-Developer: Sandeep Ram Lekshmanan
-Contributors: Research staff and students at Plaksha University
+
+Contributors: Research staff, faculty and students at Plaksha University
 
 ## Citation
 
